@@ -4,31 +4,42 @@
 
 Hackathon demos die on protected preview URLs, private repos and login redirects —
 discovered by judges, not builders. ShipCheck runs six signed-out checks and returns
-one verdict: **READY** or **NOT READY**, with evidence and a copyable Markdown report.
+one verdict with evidence and a copyable Markdown report.
+
+- **READY** means both the live demo and public repository passed and there are zero blockers.
+- **NOT READY** means at least one check found a blocker.
+- **INCOMPLETE** means there are zero blockers and the live demo or repository still needs verification.
 
 ## Checks
 1. Live URL opens signed-out (final redirect followed, login-wall detection)
 2. Demo shows expected content (optional expected text)
 3. Repository is public
-4. README has quickstart/demo guidance
+4. README has quickstart guidance in a heading or an install or run command in a code block
 5. Demo video reachable (reachability only, content unverified)
 6. Response time
 
-States: pass / blocker / **unverified** — 401/403/429 and bot walls are grey, never red.
-No /100 score.
+An omitted optional field, bot wall, auth challenge, or rate limit can leave a check **unverified**.
 
 ## Quickstart
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm test        # SSRF guard + login-wall tests
+npm test        # checker regression tests
 ```
 Live demo: deployed on Vercel (link in repo About).
 
+## Judging demo
+
+Choose **Broken example**, then **Run ShipCheck** to see the live and repository blockers. Choose **Working example**, then run again to check RackFix. Each preset fills the editable form and clears the previous verdict.
+
+Run `node scripts/validate.mjs` to check both examples against the public endpoints and print the evidence. The [validation guide](docs/validation.md) includes browser steps and a place to record observations.
+
 ## Security
-Server-side fetching is SSRF-guarded: http(s) only, embedded credentials refused,
-DNS resolved and private/loopback/link-local/CGNAT ranges blocked, rechecked on
-every redirect (cap 5), 512 KB body cap, 8 s timeout per fetch, 20 checks/min/IP.
+The server fetches HTTP(S) on ports 80 and 443 and refuses embedded credentials.
+It checks resolved addresses on every redirect, drops custom headers on an
+origin change, and follows up to five redirects. Each fetch has an 8-second
+timeout that includes body reads. Body limits are 512 KiB for live and GitHub
+checks and 64 KiB for video. The API allows up to 20 checks per minute per IP.
 Known residual: DNS-rebinding TOCTOU between resolution and connect is not pinned
 in this version.
 

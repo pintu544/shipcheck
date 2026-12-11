@@ -1,0 +1,9 @@
+# ShipCheck judging demo research
+
+Sources checked on 2026-12-11.
+
+- HackOdisha 6.0 is listed as an online 36-hour hackathon on Devfolio. The local walkthrough is designed for a short judging session. [HackOdisha 6.0 on Devfolio](https://hackodisha-6a.devfolio.co/overview)
+- Bhavya Patha, a HackOdisha 5.0 entry, provides a public repository and a README demo preview. This supports a workflow that checks the repository and README guidance separately and lets builders supply video when they have a standalone link. [Bhavya Patha repository](https://github.com/Anushree-Mohanty/Hack-Odisha-Hackathon)
+- GitHub documents separate repository metadata and preferred README endpoints. The README endpoint supports the raw media type. GitHub recommends serial REST calls to avoid secondary rate limits, so the concurrency here overlaps GitHub with the live and video requests. [Repository endpoint](https://docs.github.com/en/rest/repos/repos#get-a-repository), [README endpoint](https://docs.github.com/en/rest/repos/contents#get-a-repository-readme), [GitHub rate-limit guidance](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#avoid-concurrent-requests)
+- Modern Web Guidance's forms and accessibility guides recommend native buttons, explicit button types, and visible keyboard focus. The preset buttons use `type="button"` and the main action uses `type="submit"`. [MDN button reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button)
+- A baseline run of the existing checker measured 4.466 seconds for the proposed broken example. Both the GitHub metadata endpoint and live page returned 404. It measured 1.934 seconds for the requested RackFix example, with a passing live page, expected text, public repository, and README. These were direct checker runs before implementation. [RackFix live](https://pintu544.github.io/rackfix/), [RackFix repository](https://github.com/pintu544/rackfix)
