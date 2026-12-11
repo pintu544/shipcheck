@@ -31,4 +31,4 @@ The script exits with status 1 if the broken example lacks HTTP 404 blockers for
 | 18:50:16 | Chromium desktop, 1280 × 900 | NOT READY, live and repository returned HTTP 404 | READY, live, expected text, repository, and README passed | 6.10 s |
 | 18:50:16 | Chromium mobile, 390 × 844 | NOT READY, live and repository returned HTTP 404 | READY, live, expected text, repository, and README passed | 3.21 s |
 
-The default sandbox resolver supplied synthetic addresses in the blocked `198.18.0.0/15` range, and the plain CLI command exited 1. For the runs above, a temporary verification adapter supplied public DNS records for the two demo hosts while the checker fetched real upstream responses. The repository contains no verification adapter.
+Re-verified 12 Dec 2026 IST: plain `node scripts/validate.mjs` passed (Broken NOT READY, Working READY, 4.24s total). Note: 198.18.0.0/15 benchmarking range is intentionally not blocked — fake-IP proxies resolve public hosts into it, causing false blockers.

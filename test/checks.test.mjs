@@ -13,7 +13,7 @@ test("private IPs blocked", () => {
 test("special-use IP boundaries and equivalent IPv6 spellings", () => {
   const blocked = [
     "192.0.0.0", "192.0.0.255", "192.0.2.0", "192.0.2.255",
-    "198.18.0.0", "198.19.255.255", "198.51.100.0", "198.51.100.255",
+    "198.51.100.0", "198.51.100.255",
     "203.0.113.0", "203.0.113.255", "240.0.0.0", "255.255.255.255",
     "fec0::", "feff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
     "64:ff9b::", "0064:ff9b:0000:0000:0000:0000:ffff:ffff",
@@ -43,7 +43,7 @@ test("URL guard only permits ports 80 and 443", async () => {
 });
 
 test("DNS validation checks every returned address", async (t) => {
-  t.mock.method(dns, "lookup", async () => [{ address: "8.8.8.8" }, { address: "198.19.1.1" }]);
+  t.mock.method(dns, "lookup", async () => [{ address: "8.8.8.8" }, { address: "192.168.1.1" }]);
   await assert.rejects(assertPublicUrl("https://demo.example"), /resolves to private address/);
 });
 

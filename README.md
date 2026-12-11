@@ -26,7 +26,7 @@ npm install
 npm run dev     # http://localhost:3000
 npm test        # checker regression tests
 ```
-Live demo: deployed on Vercel (link in repo About).
+Live demo: https://shipcheck-hackodisha.vercel.app
 
 ## Judging demo
 
