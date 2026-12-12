@@ -30,9 +30,13 @@ Live demo: https://shipcheck-hackodisha.vercel.app
 
 ## Judging demo
 
-Choose **Broken example**, then **Run ShipCheck** to see the live and repository blockers. Choose **Working example**, then run again to check RackFix. Each preset fills the editable form and clears the previous verdict.
+Select each preset in order, then choose **Run ShipCheck**. Each preset fills the editable form and clears the previous verdict.
 
-Run `node scripts/validate.mjs` to check both examples against the public endpoints and print the evidence. The [validation guide](docs/validation.md) includes browser steps and a place to record observations.
+1. **Broken example (404)** returns **NOT READY** with HTTP 404 blockers for the live URL and repository.
+2. **Login-walled example** points to ShipCheck’s own `/login` demo fixture and returns **NOT READY**. The repository and README checks pass.
+3. **Working example — ShipCheck itself** checks ShipCheck’s own live site, repository, and demo video. All six checks pass and the verdict is **READY**.
+
+Run `node scripts/validate.mjs` to check all three examples against the public endpoints and print the evidence. See the [validation guide](docs/validation.md) for browser steps and a place to record observations.
 
 ## Security
 The server fetches HTTP(S) on ports 80 and 443 and refuses embedded credentials.

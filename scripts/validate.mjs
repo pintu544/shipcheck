@@ -4,7 +4,11 @@ import { DEMO_PRESETS } from "../lib/presets.mjs";
 
 const expected = {
   broken: { verdict: "NOT READY", states: { live: "blocker", repo: "blocker" } },
-  working: { verdict: "READY", states: { live: "pass", text: "pass", repo: "pass", readme: "pass" } },
+  login: { verdict: "NOT READY", states: { live: "blocker", repo: "pass", readme: "pass" } },
+  working: {
+    verdict: "READY",
+    states: { live: "pass", text: "pass", repo: "pass", readme: "pass", video: "pass", speed: "pass" },
+  },
 };
 const failures = [];
 const started = performance.now();
@@ -16,7 +20,6 @@ for (const { id, label, inputs } of DEMO_PRESETS) {
   const runStarted = performance.now();
   const result = await runChecks(inputs);
   const elapsed = performance.now() - runStarted;
-  const expectation = expected[id];
 
   console.log(`\n## ${label} — ${result.verdict}\n`);
   console.log(`Checked ${result.checkedAt} in ${seconds(elapsed)} s.`);
@@ -25,6 +28,11 @@ for (const { id, label, inputs } of DEMO_PRESETS) {
     console.log(`| ${name} | ${state} | ${tableCell(evidence)} |`);
   }
 
+  if (!Object.hasOwn(expected, id)) {
+    failures.push(`${label} (${id}) has no validation expectation.`);
+    continue;
+  }
+  const expectation = expected[id];
   if (result.verdict !== expectation.verdict) {
     failures.push(`${label} verdict was ${result.verdict}. Expected ${expectation.verdict}.`);
   }
@@ -46,7 +54,7 @@ for (const { id, label, inputs } of DEMO_PRESETS) {
 
 const total = performance.now() - started;
 console.log(`\nTotal elapsed time ${seconds(total)} s.`);
-if (total >= 60_000) failures.push("Both examples must complete in under 60 seconds.");
+if (total >= 60_000) failures.push("All examples must complete in under 60 seconds.");
 if (failures.length) {
   console.error(`\nValidation failed\n${failures.map((failure) => `- ${failure}`).join("\n")}`);
   process.exitCode = 1;

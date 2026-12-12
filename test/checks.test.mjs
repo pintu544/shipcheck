@@ -2,6 +2,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import dns from "node:dns/promises";
 import { isPrivateIp, assertPublicUrl, safeFetch, detectLoginWall, runChecks, toMarkdown } from "../lib/checks.mjs";
+import { DEMO_PRESETS } from "../lib/presets.mjs";
+
+test("demo presets show the 404, login wall, and ShipCheck itself in order", () => {
+  assert.deepEqual(DEMO_PRESETS.map(({ id, label }) => ({ id, label })), [
+    { id: "broken", label: "Broken example (404)" },
+    { id: "login", label: "Login-walled example" },
+    { id: "working", label: "Working example — ShipCheck itself" },
+  ]);
+  assert.deepEqual(DEMO_PRESETS[2].inputs, {
+    liveUrl: "https://shipcheck-hackodisha.vercel.app",
+    expectedText: "ShipCheck",
+    repoUrl: "https://github.com/pintu544/shipcheck",
+    videoUrl: "https://raw.githubusercontent.com/pintu544/shipcheck/main/docs/shipcheck-demo.mp4",
+  });
+});
 
 test("private IPs blocked", () => {
   for (const ip of ["127.0.0.1","10.0.0.5","172.16.0.1","172.31.255.255","192.168.1.1","169.254.169.254","0.0.0.0","100.64.0.1","::1","fe80::1","fd00::1","::ffff:127.0.0.1"])

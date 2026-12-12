@@ -14,17 +14,18 @@ Hackathon demos die on protected preview URLs, private repos and login redirects
 
 ## How to judge (60 seconds)
 1. Open https://shipcheck-hackodisha.vercel.app
-2. Choose **Broken example** → **Run ShipCheck** → NOT READY (live + repo HTTP 404 blockers).
-3. Choose **Working example** → **Run ShipCheck** → READY (RackFix live/repo/README pass).
-4. Copy the Markdown report.
+2. Choose **Broken example (404)** and select **Run ShipCheck**. Expect **NOT READY** with HTTP 404 blockers for the live URL and repository.
+3. Choose **Login-walled example** and select **Run ShipCheck**. ShipCheck’s `/login` demo fixture triggers a live login-wall blocker. Expect **NOT READY** with passing repository and README checks.
+4. Choose **Working example — ShipCheck itself** and select **Run ShipCheck**. ShipCheck checks its own live site, repository, and demo video. Expect **READY** with all six checks passing.
+5. Copy the Markdown report.
 
 ## Built with
 Next.js, React, Node.js. Server-side checker with SSRF guard: HTTP(S) ports 80/443 only, no embedded credentials, resolved-address checks on every redirect, headers dropped on origin change, max 5 redirects, 8s timeout incl. body, body caps, 20 checks/min/IP.
 
 ## Verified (12 Dec 2026 IST)
 - Live: HTTP 200.
-- Tests: 21/21 pass (`npm test`).
-- Validation (`node scripts/validate.mjs`): Broken NOT READY, Working READY, total 4.48s.
+- `npm test` passed 22/22 tests.
+- The 12 Dec three-preset validation run took 7.13s total. Broken and Login-walled returned **NOT READY**, and Working returned **READY** with all six checks passing. The run preceded the switch to ShipCheck’s `/login` fixture.
 - Repo public, description/homepage/5 topics set.
 - Desktop + mobile Chromium walkthroughs recorded in repo docs/validation.md.
 
@@ -38,4 +39,4 @@ Next.js, React, Node.js. Server-side checker with SSRF guard: HTTP(S) ports 80/4
 - [ ] Check Devfolio tracks + Livefolio code
 - [ ] Upload video link if required (YouTube/Drive preferred over raw GitHub)
 - [ ] File on Devfolio, verify submission page shows live + repo links
-- [ ] Re-run Broken → Working on live site after filing
+- [ ] Re-run Broken → Login-walled → Working on live site after filing

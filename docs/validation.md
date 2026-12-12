@@ -8,20 +8,21 @@ npm run build
 node scripts/validate.mjs
 ```
 
-The script exits with status 1 if the broken example lacks HTTP 404 blockers for the live URL and repository, if the working example lacks a READY verdict or any of the live, expected text, repository, and README passes, or if both runs take 60 seconds or more. Read the evidence in the output if GitHub or the live site is unreachable or rate-limited.
+The script expects **NOT READY** with live and repository HTTP 404 blockers for the broken example, **NOT READY** with a live blocker and passing repository and README checks for the login-walled example, and **READY** with all six checks passing for the working example. It exits with status 1 if a preset has no expectations, any result differs from its expectations, or all runs together take 60 seconds or more. Read the evidence in the output if GitHub or the live site is unreachable or rate-limited.
 
 ## Browser walkthrough
 
 1. Start ShipCheck with `npm run dev` and open the local URL it prints in a signed-out browser.
-2. Start a stopwatch. Choose **Broken example** and select **Run ShipCheck**. Confirm **NOT READY** and the live and repository blockers.
-3. Choose **Working example** and confirm the old report clears. Select **Run ShipCheck** again. Stop the stopwatch at **READY**. The live URL, expected text, repository, and README should pass. Video stays unverified because the preset leaves it blank.
-4. Check that both example buttons work by keyboard and on a narrow viewport. Use **Copy Markdown report** to capture the evidence.
+2. Start a stopwatch. Choose **Broken example (404)** and select **Run ShipCheck**. Confirm **NOT READY** and the live and repository HTTP 404 blockers.
+3. Choose **Login-walled example** and confirm the previous report clears and the live URL points to ShipCheck’s `/login` demo fixture. Select **Run ShipCheck** and confirm **NOT READY** with a live login-wall blocker and passing repository and README checks.
+4. Choose **Working example — ShipCheck itself** and select **Run ShipCheck**. Stop the stopwatch at **READY**. Confirm that the live URL, expected text, repository, README, video, and response time all pass.
+5. Check that all three example buttons work by keyboard and on a narrow viewport. Use **Copy Markdown report** to capture the evidence.
 
 ## Record a run
 
-| UTC timestamp | Environment and viewport | Broken verdict and evidence | Working verdict and evidence | Total elapsed |
-| --- | --- | --- | --- | --- |
-| | | | | |
+| UTC timestamp | Environment and viewport | Broken verdict and evidence | Login-walled verdict and evidence | Working verdict and evidence | Total elapsed |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
 
 ## Verification on 2026-12-11
 
@@ -32,3 +33,7 @@ The script exits with status 1 if the broken example lacks HTTP 404 blockers for
 | 18:50:16 | Chromium mobile, 390 × 844 | NOT READY, live and repository returned HTTP 404 | READY, live, expected text, repository, and README passed | 3.21 s |
 
 Re-verified 12 Dec 2026 IST: plain `node scripts/validate.mjs` passed (Broken NOT READY, Working READY, 4.24s total). Note: 198.18.0.0/15 benchmarking range is intentionally not blocked — fake-IP proxies resolve public hosts into it, causing false blockers.
+
+## Three-preset verification on 2026-12-12 (IST)
+
+The Node CLI run took 7.13s total. Broken and Login-walled returned **NOT READY**, and Working returned **READY** with all six checks passing. The run preceded the switch to ShipCheck’s `/login` fixture.
