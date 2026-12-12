@@ -25,7 +25,7 @@ Next.js, React, Node.js. Server-side checker with SSRF guard: HTTP(S) ports 80/4
 ## Verified (12 Dec 2026 IST)
 - Live: HTTP 200.
 - `npm test` passed 22/22 tests.
-- The 12 Dec three-preset validation run took 7.13s total. Broken and Login-walled returned **NOT READY**, and Working returned **READY** with all six checks passing. The run preceded the switch to ShipCheck’s `/login` fixture.
+- Live API re-verified 12 Dec 2026 ~20:03 IST against the deployed site, after the switch to ShipCheck’s `/login` fixture: Broken **NOT READY** (live + repository HTTP 404 blockers), Login-walled **NOT READY** (live login-wall blocker, repository + README pass), Working **READY** with all six checks passing.
 - Repo public, description/homepage/5 topics set.
 - Desktop + mobile Chromium walkthroughs recorded in repo docs/validation.md.
 

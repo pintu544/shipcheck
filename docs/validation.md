@@ -37,3 +37,5 @@ Re-verified 12 Dec 2026 IST: plain `node scripts/validate.mjs` passed (Broken NO
 ## Three-preset verification on 2026-12-12 (IST)
 
 The Node CLI run took 7.13s total. Broken and Login-walled returned **NOT READY**, and Working returned **READY** with all six checks passing. The run preceded the switch to ShipCheck’s `/login` fixture.
+
+Re-verified against the deployed live API on 2026-12-12 ~20:03 IST (after the `/login` fixture switch): Broken **NOT READY** (live + repository HTTP 404 blockers), Login-walled **NOT READY** (live redirected to `/login`, repository + README pass), Working **READY** with all six checks passing. `npm test` 22/22.
